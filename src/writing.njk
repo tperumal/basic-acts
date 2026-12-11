@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: Writing
+permalink: /writing/
+---
+<h1 class="page-title">Writing</h1>
+<div class="grid">
+  {%- for post in collections.writing %}
+  {%- set t = (loop.index0 + 3) | tile(post.data.color) %}
+  <a href="{{ post.url }}" class="tile tile-writing" style="background: {{ t.bg }}; color: {{ t.fg }}">
+    <div class="tile-top"><span>{{ post.data.kind }}</span></div>
+    <div>
+      <h2 class="mid">{{ post.data.title }}</h2>
+      <p class="meta">{{ post.date | readableDate }}</p>
+    </div>
+  </a>
+  {%- else %}
+  <p>Writing coming soon.</p>
+  {%- endfor %}
+</div>

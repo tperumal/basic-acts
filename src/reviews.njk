@@ -1,0 +1,36 @@
+---
+layout: base.njk
+title: Reviews
+permalink: /reviews/
+---
+<h1 class="page-title">Reviews</h1>
+<p class="intro">Every film I've reviewed. Tap a column to sort.</p>
+{%- if collections.reviews.length %}
+<div class="table-box">
+  <table class="index" data-sortable>
+    <thead>
+      <tr>
+        <th scope="col"><button type="button" data-key="title">Film</button></th>
+        <th scope="col"><button type="button" data-key="director">Director</button></th>
+        <th scope="col"><button type="button" data-key="year">Year</button></th>
+        <th scope="col"><button type="button" data-key="date" aria-sort="descending">Reviewed</button></th>
+        <th scope="col" class="num"><button type="button" data-key="grade">Grade</button></th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for r in collections.reviews %}
+      <tr data-title="{{ r.data.title | lower }}" data-director="{{ r.data.director | lower }}" data-year="{{ r.data.year }}" data-date="{{ r.date | isoDate }}" data-grade="{{ r.data.grade | gradeRank }}">
+        <td class="film"><a href="{{ r.url }}">{{ r.data.title }}</a></td>
+        <td>{{ r.data.director }}</td>
+        <td>{{ r.data.year }}</td>
+        <td class="muted">{{ r.date | readableDate }}</td>
+        <td class="num grade-cell">{{ r.data.grade | grade }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+<script src="/js/sort.js" defer></script>
+{%- else %}
+<p>No reviews yet.</p>
+{%- endif %}

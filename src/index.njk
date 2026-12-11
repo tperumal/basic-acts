@@ -1,0 +1,68 @@
+---
+layout: base.njk
+title: Basic Acts
+---
+{%- set latest = collections.reviews[0] -%}
+<h1 class="sr-only">Basic Acts: film reviews, films and writing</h1>
+<div class="grid">
+  {%- if latest %}
+  {%- set t0 = 4 | tile(latest.data.color) %}
+  <a href="{{ latest.url }}" class="tile tile-hero" style="background: {{ t0.bg }}; color: {{ t0.fg }}">
+    <div class="tile-top"><span>New review</span><span>{{ latest.date | readableDate }}</span></div>
+    <div>
+      <h2 class="huge">{{ latest.data.title }}</h2>
+      <p class="meta">{{ latest.data.director }} · {{ latest.data.year }}</p>
+      {%- if latest.data.excerpt %}<p class="lede">{{ latest.data.excerpt }}</p>{% endif %}
+    </div>
+  </a>
+  <div class="tile tile-verdict">
+    <div class="tile-top"><span>My verdict</span></div>
+    <div>
+      <div class="grade-huge">{{ latest.data.grade | grade }}</div>
+      <p>On {{ latest.data.title }}. Grades run A+ to F.</p>
+    </div>
+  </div>
+  {%- else %}
+  <div class="tile tile-hero" style="background: #ff5a1f">
+    <div class="tile-top"><span>Coming soon</span></div>
+    <h2 class="huge">First review soon.</h2>
+  </div>
+  {%- endif %}
+
+  {%- for review in collections.reviews | limit(7) %}{% if not loop.first %}
+  {%- set t = (loop.index0 - 1) | tile(review.data.color) %}
+  <a href="{{ review.url }}" class="tile tile-review" style="background: {{ t.bg }}; color: {{ t.fg }}">
+    <div class="tile-top"><span>Review</span><span class="grade-small">{{ review.data.grade | grade }}</span></div>
+    <div>
+      <h2 class="mid">{{ review.data.title }}</h2>
+      <p class="meta">{{ review.data.director }} · {{ review.data.year }}</p>
+    </div>
+  </a>
+  {%- endif %}{% endfor %}
+
+  {%- set film = collections.films[0] %}
+  {%- if film %}
+  <a href="{{ film.url }}" class="tile tile-film">
+    <div class="still">{% if film.data.still %}<img src="{{ film.data.still }}" alt="Still from {{ film.data.title }}">{% else %}<span>[Still from the film]</span>{% endif %}</div>
+    <div class="film-body">
+      <div class="tile-top accent-pink"><span>My film</span></div>
+      <div>
+        <h2 class="big">{{ film.data.title }}</h2>
+        <p class="meta">{{ film.data.kind }}{% if film.data.year %} · {{ film.data.year }}{% endif %}{% if film.data.runtime %} · {{ film.data.runtime }}{% endif %}</p>
+      </div>
+      <span class="cta">Watch it →</span>
+    </div>
+  </a>
+  {%- endif %}
+
+  {%- set post = collections.writing[0] %}
+  {%- if post %}
+  <a href="{{ post.url }}" class="tile tile-writing">
+    <div class="tile-top"><span>Writing</span></div>
+    <div>
+      <h2 class="mid">{{ post.data.title }}</h2>
+      <p class="meta">{{ post.data.kind }} · {{ post.date | readableDate }}</p>
+    </div>
+  </a>
+  {%- endif %}
+</div>

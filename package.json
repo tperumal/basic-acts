@@ -1,0 +1,14 @@
+{
+  "name": "basic-acts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Basic Acts: film reviews, films and writing by Todd Perumal.",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

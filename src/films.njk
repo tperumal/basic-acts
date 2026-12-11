@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: My films
+permalink: /films/
+---
+<h1 class="page-title">My films</h1>
+<div class="grid">
+  {%- for film in collections.films %}
+  <a href="{{ film.url }}" class="tile tile-film">
+    <div class="still">{% if film.data.still %}<img src="{{ film.data.still }}" alt="Still from {{ film.data.title }}">{% else %}<span>[Still from the film]</span>{% endif %}</div>
+    <div class="film-body">
+      <div class="tile-top accent-pink"><span>{{ film.data.kind }}</span></div>
+      <div>
+        <h2 class="big">{{ film.data.title }}</h2>
+        <p class="meta">{% if film.data.year %}{{ film.data.year }}{% endif %}{% if film.data.runtime %} · {{ film.data.runtime }}{% endif %}</p>
+      </div>
+      <span class="cta">Watch it →</span>
+    </div>
+  </a>
+  {%- else %}
+  <p>Films coming soon.</p>
+  {%- endfor %}
+</div>

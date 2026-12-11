@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or excerpt or site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="/">BASIC ACTS</a>
+      <nav aria-label="Main" class="nav">
+        {%- set nav = [["Reviews", "/reviews/"], ["My films", "/films/"], ["Writing", "/writing/"], ["About", "/about/"]] -%}
+        {%- for item in nav %}
+        <a href="{{ item[1] }}" class="pill{% if page.url.startsWith(item[1]) %} is-on{% endif %}"{% if page.url.startsWith(item[1]) %} aria-current="page"{% endif %}>{{ item[0] }}</a>
+        {%- endfor %}
+      </nav>
+    </header>
+    <main id="main">
+      {{ content | safe }}
+    </main>
+    <footer class="foot">
+      <span>Basic Acts, by {{ site.author }}</span>
+      <a href="/reviews/">All reviews →</a>
+    </footer>
+  </div>
+</body>
+</html>

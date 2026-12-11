@@ -1,0 +1,4 @@
+{
+  "layout": "review.njk",
+  "permalink": "/reviews/{{ page.fileSlug }}/"
+}

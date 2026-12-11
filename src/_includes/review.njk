@@ -1,0 +1,20 @@
+---
+layout: base.njk
+---
+{%- set t = 0 | tile(color) -%}
+<article class="review">
+  <header class="tile review-head" style="background: {{ t.bg }}; color: {{ t.fg }}">
+    <div class="tile-top"><span>Review · {{ page.date | readableDate }}</span></div>
+    <div class="review-head-body">
+      <div>
+        <h1 class="big">{{ title }}</h1>
+        <p class="meta">{{ director }} · {{ year }}{% if runtime %} · {{ runtime }}{% endif %}</p>
+      </div>
+      <div class="grade-big" aria-label="Grade: {{ grade | grade }}">{{ grade | grade }}</div>
+    </div>
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+  <p class="back"><a href="/reviews/">← All reviews</a></p>
+</article>
